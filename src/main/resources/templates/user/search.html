@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  data-th-replace="~{base :: parent(~{::#content},~{::#title}, ~{::#script})}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="title">contacts page</title>
+  </head>
+  <body>
+    <div id="content">
+      <!-- sidebar -->
+      <!-- user sidebar -->
+      <div data-th-if="${loggedinUser}">
+        <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+      </div>
+
+      <!-- main content -->
+
+      <div class="sm:pl-64 pt-2">
+        <h1 class="text-3xl font-semibold text-center">Search Result</h1>
+        <p
+          class="text-center text-gray-500 mb-4"
+          data-th-text="${pageContacts.totalElements} + ' results found'"
+        ></p>
+        <div class="contacts_container">
+          <div class="relative overflow-x-auto shadow-md sm:rounded-lg m-4">
+            <form
+              data-th-action="@{/user/contact/search}"
+              method="get"
+              data-th-object="${contactSearchForm}"
+            >
+              <div
+                class="p-4 flex items-center space-x-3 justify-start flex-column flex-wrap md:flex-row space-y-4 md:space-y-0 pb-4 bg-white dark:bg-gray-900"
+              >
+                <!-- select box -->
+
+                <div class="md:w-48 w-full">
+                  <select
+                    id="underline_select"
+                    data-th-field="*{field}"
+                    class="block py-2.5 px-0 w-full text-sm text-gray-500 bg-transparent border-0 border-b-2 border-gray-200 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer"
+                  >
+                    <option selected value="">select field for search</option>
+                    <option value="name">Name</option>
+                    <option value="email">Email</option>
+                    <option value="phone">Phone</option>
+                  </select>
+                </div>
+
+                <label for="table-search" class="sr-only">Search</label>
+                <div class="relative">
+                  <div
+                    class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none"
+                  >
+                    <svg
+                      class="w-4 h-4 text-gray-500 dark:text-gray-400"
+                      aria-hidden="true"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"
+                      />
+                    </svg>
+                  </div>
+                  <input
+                    type="text"
+                    data-th-field="*{keyword}"
+                    id="table-search-users"
+                    class="block p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg w-80 bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    placeholder="Search for users"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  class="px-3 py-2 bg-gray-700 text-white rounded-lg"
+                >
+                  Search
+                </button>
+              </div>
+            </form>
+            <table
+              data-th-unless="${pageContacts.empty}"
+              class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400"
+            >
+              <thead
+                class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"
+              >
+                <tr>
+                  <th scope="col" class="px-6 py-3">Name</th>
+                  <th scope="col" class="px-6 py-3">Phone</th>
+                  <th scope="col" class="px-6 py-3">Links</th>
+                  <th scope="col" class="px-6 py-3">Favorite</th>
+                  <th scope="col" class="px-6 py-3">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  data-th-each="contact : ${contacts}"
+                  data-th-object="${contact}"
+                  class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600"
+                >
+                  <th
+                    scope="row"
+                    class="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap dark:text-white"
+                  >
+                    <img
+                      class="w-10 h-10 rounded-full"
+                      data-th-src="@{*{picture}}"
+                      onerror="this.src='https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?semt=ais_hybrid&w=740&q=80'"
+                      alt="contact image"
+                    />
+                    <div class="ps-3">
+                      <!-- data-th-text="${contact.name}" -->
+                      <div
+                        class="text-base font-semibold"
+                        data-th-text="*{name}"
+                      ></div>
+
+                      <!-- data-th-text="${contact.email}" -->
+                      <div
+                        class="font-normal text-gray-500"
+                        data-th-text="*{email}"
+                      ></div>
+                    </div>
+                  </th>
+                  <td class="px-6 py-4">
+                    <i class="fa-solid fa-phone"></i>
+                    <span data-th-text="${contact.phoneNumber}"></span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <div class="flex items-center">
+                      <a
+                        data-th-href="@{*{websiteLink}}"
+                        target="_blank"
+                        class="me-2"
+                      >
+                        <i class="fa-solid fa-globe"></i>
+                      </a>
+                      <a
+                        data-th-href="@{*{linkedInLink}}"
+                        target="_blank"
+                        class="me-2"
+                      >
+                        <i class="fa-brands fa-linkedin"></i>
+                      </a>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <i
+                      class="fa-solid fa-star"
+                      data-th-classappend="${contact.isFavorite} ? 'text-yellow-400' : 'text-gray-400'"
+                    ></i>
+                  </td>
+                  <td class="px-6 py-4">
+                    <div>
+                      <!-- update link -->
+                      <a
+                        data-th-href="@{'/user/contact/view/' + ${contact.id}}"
+                      >
+                        <i class="fa-solid w-6 h-6 fa-pen-to-square"></i>
+                      </a>
+
+                      <!-- delete button -->
+                      <button
+                        data-th-onclick="deleteContact([[${contact.id}]])"
+                      >
+                        <i class="fa-solid w-6 h-6 m-2 fa-trash"></i>
+                      </button>
+                      <!-- view button -->
+                      <button
+                        th:data-id="${contact.id}"
+                        th:onclick="loadContactData(this.getAttribute('data-id'))"
+                      >
+                        <i class="fa-solid w-6 h-6 m-2 fa-eye"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- pagination component -->
+            <div
+              data-th-unless="${pageContacts.empty}"
+              class="pt-3 pb-3 text-center"
+            >
+              <nav aria-label="Page navigation example">
+                <ul class="inline-flex -space-x-px text-base h-10">
+                  <li data-th-unless="${pageContacts.first}">
+                    <a
+                      data-th-href="@{'/user/contact/search?size=' + ${pageSize} + '&page=' + ${pageContacts.number - 1}+'&field='+${contactSearchForm.field}+'&keyword='+${contactSearchForm.keyword}}"
+                      class="flex items-center justify-center px-4 h-10 ms-0 leading-tight text-gray-500 bg-white border border-e-0 border-gray-300 rounded-s-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
+                      >Previous</a
+                    >
+                  </li>
+                  <li
+                    data-th-each="i: ${#numbers.sequence(0, pageContacts.totalPages-1)}"
+                  >
+                    <a
+                      data-th-href="@{'/user/contact/search?size=' + ${pageSize} + '&page=' + ${i}+'&field='+${contactSearchForm.field}+'&keyword='+${contactSearchForm.keyword}}"
+                      data-th-classappend="${i==pageContacts.number ? 'bg-blue-50 dark:bg-gray-600' : 'bg-white dark:bg-gray-800'}"
+                      class="flex items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
+                      ><span data-th-text="${i+1}"></span
+                    ></a>
+                  </li>
+                  <li data-th-unless="${pageContacts.last}">
+                    <a
+                      data-th-href="@{'/user/contact/search?size=' + ${pageSize} + '&page=' + ${pageContacts.number + 1}+'&field='+${contactSearchForm.field}+'&keyword='+${contactSearchForm.keyword}}"
+                      class="flex items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300 rounded-e-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
+                      >Next</a
+                    >
+                  </li>
+                </ul>
+              </nav>
+            </div>
+            <h1
+              data-th-unless="${!pageContacts.empty}"
+              class="text-center text-gray-500 m-10 text-2xl"
+            >
+              No results found
+            </h1>
+          </div>
+        </div>
+        <div data-th-replace="~{user/contact_modals :: contact_modals}"></div>
+      </div>
+    </div>
+
+    <script id="script" data-th-src="@{/js/contact.js}"></script>
+  </body>
+</html>

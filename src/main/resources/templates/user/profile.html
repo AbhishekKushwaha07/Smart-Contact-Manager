@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  data-th-replace="~{base :: parent(~{::#content},~{::#title}, ~{::#script})}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="title" data-th-text="${loggedinUser.name}+' | SCM'">
+      profile page
+    </title>
+  </head>
+  <body>
+    <div id="content">
+      <!-- sidebar -->
+      <!-- user sidebar -->
+      <div data-th-if="${loggedinUser}">
+        <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+      </div>
+
+      <!-- main content -->
+
+      <div class="sm:pl-64 pt-2 flex flex-col justify-center items-center">
+        <h1>Welcome to Profile page</h1>
+        <h1 data-th-text="${loggedinUser.name}">Our profile</h1>
+        <p
+          data-th-text="'Welcome to the profile page, ' + ${loggedinUser.name}"
+        ></p>
+      </div>
+    </div>
+
+    <script id="script">
+      // Custom JavaScript for the profile page
+      console.log("Profile page loaded for user: ");
+    </script>
+  </body>
+</html>

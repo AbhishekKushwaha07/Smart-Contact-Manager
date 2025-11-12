@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html
+  class="light"
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  th:fragment="parent(content,title,script)"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" data-th-href="@{/css/output.css}" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title th:replace="${title}">Document</title>
+  </head>
+  <body class="dark:bg-gray-900 bg-gray-100 dark:text-white">
+    <!-- is user logged in navbar -->
+    <div data-th-if="${loggedinUser}">
+      <div data-th-replace="~{user/user_navbar :: user-navbar}"></div>
+    </div>
+
+    <!-- if user not logged in navbar -->
+    <div data-th-unless="${loggedinUser}">
+      <div data-th-replace="~{navbar :: navbar}"></div>
+    </div>
+
+    <!-- main content -->
+    <div class="py-20">
+      <section th:replace="${content}"></section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <th:block th:replace="${script}"></th:block>
+    <script data-th-src="@{/js/script.js}"></script>
+  </body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{})}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register page</title>
+  </head>
+  <body>
+    <div id="content">
+      <div class="grid grid-cols-12">
+        <div class="col-span-4 md:col-span-2 lg:col-span-3 xl:col-span-4"></div>
+        <div class="col-span-12 md:col-span-8 lg:col-span-6 xl:col-span-4">
+          <!-- card start Here -->
+          <div
+            class="block p-6 border-t-8 border-blue-700 bg-white rounded-lg shadow-sm hover:bg-gray-100 dark:bg-gray-800 dark:border-blue-700 dark:hover:bg-gray-700"
+          >
+            <!-- message here -->
+
+            <div data-th-replace="~{message::messagebox}"></div>
+
+            <h5
+              class="mb-2 text-center text-2xl font-bold tracking-tight text-gray-900 dark:text-white"
+            >
+              Signup Here
+            </h5>
+            <form
+              class="max-w-sm mx-auto mt-4"
+              data-th-action="@{/do-register}"
+              method="post"
+              data-th-object="${userForm}"
+              novalidate
+            >
+              <!-- name field -->
+
+              <div class="mb-3">
+                <label
+                  for="name"
+                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                  >Name</label
+                >
+
+                <input
+                  type="text"
+                  id="name"
+                  data-th-field="*{name}"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  placeholder="Enter name"
+                />
+                <!-- name error message -->
+                <p
+                  class="text-red-500 text-xs italic"
+                  data-th-if="${#fields.hasErrors('name')}"
+                  data-th-errors="*{name}"
+                ></p>
+              </div>
+
+              <!-- email field -->
+
+              <div class="mb-3">
+                <label
+                  for="email"
+                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                  >Email</label
+                >
+
+                <input
+                  type="email"
+                  id="email"
+                  data-th-field="*{email}"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  placeholder="Enter email"
+                  required
+                />
+
+                <!-- email error message -->
+                <p
+                  class="text-red-500 text-xs italic"
+                  data-th-if="${#fields.hasErrors('email')}"
+                  data-th-errors="*{email}"
+                ></p>
+              </div>
+
+              <!-- paswword feild -->
+
+              <div class="mb-3">
+                <label
+                  for="name"
+                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                  >Create Password</label
+                >
+
+                <input
+                  type="password"
+                  id="password"
+                  data-th-field="*{password}"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  placeholder="Enter password here"
+                  required
+                />
+                <!-- password error message -->
+                <p
+                  class="text-red-500 text-xs italic"
+                  data-th-if="${#fields.hasErrors('password')}"
+                  data-th-errors="*{password}"
+                ></p>
+              </div>
+
+              <!-- phone number feild -->
+
+              <div class="mb-3">
+                <label
+                  for="phone"
+                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                  >Phone Number</label
+                >
+
+                <input
+                  type="text"
+                  id="phone"
+                  data-th-field="*{phoneNumber}"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  placeholder="Enter phone number"
+                  required
+                />
+                <!-- phone number error message -->
+                <p
+                  class="text-red-500 text-xs italic"
+                  data-th-if="${#fields.hasErrors('phoneNumber')}"
+                  data-th-errors="*{phoneNumber}"
+                ></p>
+              </div>
+
+              <!-- about feild -->
+
+              <div class="mb-3">
+                <label
+                  for="about"
+                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                  >About You</label
+                >
+                <textarea
+                  id="about"
+                  data-th-field="*{about}"
+                  rows="4"
+                  class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  placeholder="Write about you here..."
+                ></textarea>
+
+                <!-- about error message -->
+                <p
+                  class="text-red-500 text-xs italic"
+                  data-th-if="${#fields.hasErrors('about')}"
+                  data-th-errors="*{about}"
+                ></p>
+              </div>
+
+              <!-- buttons -->
+              <div class="mb-3 flex justify-center space-x-3">
+                <button
+                  type="submit"
+                  class="py-2.5 px-5 me-2 mb-2 text-sm font-medium text-white focus:outline-none bg-gray-900 rounded-lg border border-gray-200 hover:bg-gray-700 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+                >
+                  Signup
+                </button>
+                <button
+                  type="reset"
+                  class="py-2.5 px-5 me-2 mb-2 text-sm font-medium text-gray-900 focus:outline-none bg-blue-500 rounded-lg border border-gray-200 hover:bg-blue-700 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-blue-500 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-blue-700"
+                >
+                  Reset
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

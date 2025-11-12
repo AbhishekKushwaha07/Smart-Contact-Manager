@@ -1,0 +1,120 @@
+<div data-th-fragment="contact_modals">
+  <!-- Main modal -->
+  <div id="view_contact_modal" tabindex="-1" aria-hidden="true"
+    class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+    <div class="relative p-4 w-full max-w-2xl max-h-full">
+      <!-- Modal content -->
+      <div class="relative bg-white rounded-lg shadow-sm dark:bg-gray-700">
+        <!-- Modal header -->
+        <div
+          class="flex justify-between items-start p-5 border-b border-gray-200 dark:border-gray-600 rounded-t bg-gray-50 dark:bg-gray-800">
+
+          <!-- Left side: Image + Info -->
+          <div class="flex items-center space-x-4">
+            <!-- Profile Image -->
+            <img id="contact_modal_image" src="" alt="contact image"
+              class="w-20 h-20 rounded-full border-2 border-gray-200 dark:border-gray-600 object-cover shadow-sm" />
+
+            <!-- Contact Info -->
+            <div class="space-y-1">
+              <h3 id="contact_modal_name" class="text-lg font-semibold text-gray-900 dark:text-white"></h3>
+              <p id="contact_modal_email" class="text-sm text-gray-500 dark:text-gray-400"></p>
+              <p id="contact_modal_phone" class="text-sm text-gray-500 dark:text-gray-400"></p>
+            </div>
+          </div>
+
+          <!-- Close Button -->
+          <button type="button"
+            class="text-gray-400 hover:text-gray-700 dark:hover:text-white transition-colors duration-150 rounded-full p-2 hover:bg-gray-200 dark:hover:bg-gray-700"
+            data-th-onClick="hideContactModal()">
+            <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+            </svg>
+            <span class="sr-only">Close modal</span>
+          </button>
+        </div>
+
+        <!-- Modal body -->
+        <div class="p-4 md:p-5">
+          <div
+            class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-5 space-y-4 divide-y divide-gray-200 dark:divide-gray-700">
+
+            <!-- description box -->
+            <div class="grid grid-cols-12 items-center gap-4 py-2">
+              <div class="col-span-1 flex justify-center">
+                <div class="p-2 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300">
+                  <i class="fa-solid fa-comment"></i>
+                </div>
+              </div>
+              <div class="col-span-11 text-left">
+                <p id="contact_modal_message" class="text-sm text-black dark:text-gray-300"></p>
+              </div>
+            </div>
+
+            <!-- location box -->
+            <div class="grid grid-cols-12 items-center gap-4 py-2">
+              <div class="col-span-1 flex justify-center">
+                <div class="p-2 rounded-full bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+              </div>
+              <div class="col-span-11 text-left">
+                <p id="contact_modal_location" class="text-sm text-gray-600 dark:text-gray-400"></p>
+              </div>
+            </div>
+
+            <!-- Favorite box -->
+            <div class="grid grid-cols-12 items-center gap-4 py-2">
+              <div class="col-span-1 flex justify-center">
+                <div class="p-2 rounded-full bg-yellow-100 dark:bg-yellow-900 text-yellow-600 dark:text-yellow-300">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+              <div class="col-span-11 text-left">
+                <p id="contact_modal_favorite" class="text-sm text-gray-600 dark:text-gray-400"></p>
+              </div>
+            </div>
+
+            <!-- websiteLink box -->
+            <div class="grid grid-cols-12 items-center gap-4 py-2">
+              <div class="col-span-1 flex justify-center">
+                <div class="p-2 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-300">
+                  <i class="fa-solid fa-earth-americas"></i>
+                </div>
+              </div>
+              <div class="col-span-11 text-left">
+                <a id="contact_modal_websiteLink" href="#" target="_blank"
+                  class="text-sm text-blue-500 hover:underline dark:text-blue-400"></a>
+              </div>
+            </div>
+
+            <!-- linkedInLink box -->
+            <div class="grid grid-cols-12 items-center gap-4 py-2">
+              <div class="col-span-1 flex justify-center">
+                <div class="p-2 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-600 dark:text-sky-300">
+                  <i class="fa-brands fa-linkedin"></i>
+                </div>
+              </div>
+              <div class="col-span-11 text-left">
+                <a id="contact_modal_linkedInLink" href="#" target="_blank"
+                  class="text-sm text-blue-500 hover:underline dark:text-blue-400"></a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- Modal footer -->
+        <div class="flex items-center p-4 md:p-5 border-t border-gray-200 rounded-b dark:border-gray-600">
+          <button onclick="hideContactModal()" type="button"
+            class="py-2.5 px-5 ms-3 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
+            Decline
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

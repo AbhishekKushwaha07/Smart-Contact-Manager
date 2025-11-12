@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{})}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login page</title>
+  </head>
+  <body>
+    <div id="content">
+      <div class="grid grid-cols-12">
+        <div class="col-span-4 md:col-span-2 lg:col-span-3 xl:col-span-4"></div>
+        <div class="col-span-12 md:col-span-8 lg:col-span-6 xl:col-span-4">
+          <!-- card start Here -->
+          <div
+            class="mt-20 block p-6 border-t-8 border-green-700 bg-white rounded-lg shadow-sm hover:bg-gray-100 dark:bg-gray-800 dark:border-blue-700 dark:hover:bg-gray-700"
+          >
+            <!-- message here -->
+
+             <div data-th-replace="~{message::messagebox}"></div>
+
+            <div class="text-red-700 text-center m-3" data-th-if="${param.error}">Invalid username and password</div>
+            <div class="text-green-700 text-center m-3" data-th-if="${param.logout}">You have been logged out</div>
+
+            <h5
+              class="mb-2 text-center text-2xl font-bold tracking-tight text-gray-900 dark:text-white"
+            >
+              Login Here
+            </h5>
+            <form
+              class="max-w-sm mx-auto mt-4"
+              data-th-action="@{/authenticate}"
+              method="post"
+             
+            >
+              <!-- name field -->
+
+              
+              <!-- email field -->
+
+              <div class="mb-3">
+                <label
+                  for="email"
+                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                  >User Email</label
+                >
+
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  placeholder="Enter email"
+                  required
+                />
+
+               
+              </div>
+
+              <!-- paswword feild -->
+
+              <div class="mb-3">
+                <label
+                  for="name"
+                  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                  >Enter Password</label
+                >
+
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="mb-5 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  placeholder="Enter password here"
+                  required
+                />
+                <!-- password error message -->
+               
+              <!-- buttons -->
+              <div class="mb-3 flex justify-center space-x-3">
+                <button
+                  type="submit"
+                  class="py-2.5 px-5 me-2 mb-2 text-sm font-medium text-white focus:outline-none bg-gray-900 rounded-lg border border-gray-200 hover:bg-gray-700 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+                >
+                  Login
+                </button>
+                <button
+                  type="reset"
+                  class="py-2.5 px-5 me-2 mb-2 text-sm font-medium text-gray-900 focus:outline-none bg-blue-500 rounded-lg border border-gray-200 hover:bg-blue-700 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-blue-500 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-blue-700"
+                >
+                  Reset
+                </button>
+              </div>
+            </form>
+            <div class="social-buttons-container">
+
+              <!-- Google Login (Tailwind) -->
+              <a
+                data-th-href="@{'/oauth2/authorization/google'}"
+                aria-label="Continue with Google"
+                class="group inline-flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition
+              hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
+              dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
+              >
+              <!-- Google "G" SVG (don’t recolor) -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 533.5 544.3" class="h-5 w-5">
+                <path fill="#EA4335" d="M533.5 278.4c0-18.6-1.6-37.2-5-55.2H272v104.6h147.3c-6.3 34-25.6 62.8-54.7 82v67h88.4c51.8-47.8 80.5-118.2 80.5-198.4z"/>
+                <path fill="#34A853" d="M272 544.3c73.2 0 134.7-24.2 179.6-65.5l-88.4-67c-24.6 16.5-56.2 26-91.2 26-70 0-129.4-47.2-150.8-110.6H30.6v69.7C75.9 492.4 168.9 544.3 272 544.3z"/>
+                <path fill="#4A90E2" d="M121.2 327.2c-10.1-30.1-10.1-62.9 0-93V164.5H30.6c-40.5 80.9-40.5 176.6 0 257.5l90.6-69z"/>
+                <path fill="#FBBC05" d="M272 106.8c37.6-.6 73.6 13.4 101 39.2l75.3-75.3C405.5 24.1 345 0 272 0 168.9 0 75.9 51.9 30.6 164.5l90.6 69C142.6 170.1 202 106.8 272 106.8z"/>
+              </svg>
+              <span>Login with Google</span>
+              </a>
+
+              <!-- login with GitHub -->
+               <a
+               data-th-href="@{'/oauth2/authorization/github'}"
+               class="group inline-flex w-full items-center justify-center mt-3 gap-2 bg-gray-900 hover:bg-gray-800 text-white font-medium py-2 px-4 rounded-lg shadow-md transition">
+              <!-- GitHub Icon -->
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.03-.02-2.02-3.2.69-3.87-1.54-3.87-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.26 3.39.96.11-.75.41-1.26.74-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.18 1.19a11.07 11.07 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.6.23 2.78.11 3.07.74.81 1.19 1.85 1.19 3.11 0 4.43-2.69 5.41-5.25 5.7.42.36.79 1.08.79 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5z"/>
+              </svg>
+              Login with GitHub
+            </a>
+
+          </div>
+      </div>
+    </div>
+  </body>
+</html>
